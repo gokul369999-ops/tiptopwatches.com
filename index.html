@@ -229,6 +229,27 @@
             // Scroll to top
             window.scrollTo(0, 0);
         }
+        <script>
+    function showPage(pageId) {
+        // Hide all pages
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(p => p.classList.remove('active'));
+
+        // Show selected page
+        const targetPage = document.getElementById('page-' + pageId);
+        if(targetPage) targetPage.classList.add('active');
+
+        // Update tabs active state
+        const tabs = document.querySelectorAll('.page-tab');
+        tabs.forEach(t => t.classList.remove('active'));
+        
+        const targetTab = document.getElementById('tab-' + pageId);
+        if(targetTab) targetTab.classList.add('active');
+
+        // Scroll to top
+        window.scrollTo(0, 0);
+    }
+</script>
     </script>
 </body>
 </html>
