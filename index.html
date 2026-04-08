@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Top Watch | Luxury Timepieces</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Montserrat', sans-serif; background: #fff; color: #1a1a1a; line-height: 1.6; }
+
+        header { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid #ede9e2; }
+        .top-bar { background: #1a1a1a; color: #d4af6a; textAlign: center; font-size: 10px; padding: 8px 0; letter-spacing: 0.2em; text-align: center; font-weight: 500; }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; }
+        .logo { cursor: pointer; }
+        .logo h1 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; }
+        .logo p { font-size: 8px; letter-spacing: 0.2em; color: #999; }
+
+        nav { display: flex; gap: 25px; }
+        .nav-link { position: relative; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; cursor: pointer; transition: color 0.2s; text-transform: uppercase; }
+        .nav-link::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 1px; background: #1a1a1a; transition: width 0.25s ease; }
+        .nav-link:hover::after { width: 100%; }
+
+        .tabs { display: flex; justify-content: center; border-top: 1px solid #f0f0f0; }
+        .page-tab { cursor: pointer; padding: 10px 20px; font-size: 11px; letter-spacing: 0.1em; color: #888; border-bottom: 2px solid transparent; }
+        .page-tab.active { color: #1a1a1a; border-bottom-color: #1a1a1a; font-weight: 600; }
+
+        /* Buttons */
+        .btn-primary { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; background: #1a1a1a; color: #fff; border: none; padding: 14px 32px; cursor: pointer; transition: 0.2s; text-transform: uppercase; }
+        .btn-primary:hover { background: #333; transform: translateY(-1px); }
+        .btn-outline { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; border: 1.5px solid #1a1a1a; background: transparent; padding: 12px 30px; cursor: pointer; transition: 0.2s; text-transform: uppercase; }
+        .btn-outline:hover { background: #1a1a1a; color: #fff; }
+
+        /* Pages */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* Home Page */
+        .hero { display: flex; height: 70vh; background: #f5f2ed; overflow: hidden; }
+        .hero-text { flex: 1; display: flex; flexDirection: column; justify-content: center; padding: 0 60px; display: flex; flex-direction: column; justify-content: center; }
+        .hero-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; margin-bottom: 20px; line-height: 1.1; }
+        .hero-text i { color: #d4af6a; }
+        .hero-img { flex: 1; background: url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=900') center/cover; }
+
+        .products-grid { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-top: 40px; }
+        .watch-card { cursor: pointer; }
+        .watch-card .img-holder { background: #f9f9f9; padding: 30px; margin-bottom: 15px; overflow: hidden; }
+        .watch-card img { width: 100%; transition: 0.5s ease; }
+        .watch-card:hover img { transform: scale(1.08); }
+        .watch-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; }
+
+        /* Product Page */
+        .product-container { max-width: 1000px; margin: 60px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .product-img { background: #f5f2ed; padding: 40px; display: flex; align-items: center; }
+        .product-img img { width: 100%; }
+        .product-info { display: flex; flex-direction: column; justify-content: center; }
+        .badge { color: #d4af6a; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; }
+        .product-info h2 { font-family: 'Cormorant Garamond', serif; font-size: 40px; margin: 10px 0; }
+        .price { font-size: 24px; font-weight: 600; margin-bottom: 20px; }
+
+        /* Checkout Page */
+        .checkout-container { max-width: 1100px; margin: 40px auto; padding: 40px; display: grid; grid-template-columns: 1fr 400px; gap: 50px; }
+        .checkout-input { font-family: 'Montserrat', sans-serif; font-size: 13px; border: 1.5px solid #ddd; padding: 11px 14px; width: 100%; outline: none; margin-bottom: 15px; }
+        .checkout-input:focus { border-color: #d4af6a; }
+        .summary-box { background: #f5f2ed; padding: 30px; align-self: start; }
+
+        footer { background: #0e0e0e; color: #666; padding: 60px 40px; text-align: center; }
+        footer h2 { color: #fff; font-family: 'Cormorant Garamond', serif; margin-bottom: 10px; }
+        /* ലോഗോ ഇമേജിന്റെ സൈസ് കൺട്രോൾ ചെയ്യാൻ */
+.logo-img-wrapper {
+    width: 40px;  /* ലോഗോയുടെ വീതി ഇവിടെ മാറ്റാം */
+    height: 40px; /* ലോഗോയുടെ ഉയരം ഇവിടെ മാറ്റാം */
+    overflow: hidden;
+    border-radius: 50%; /* ലോഗോ റൗണ്ട് ഷേപ്പിൽ കിട്ടാൻ */
+    border: 1px solid #d4af6a;
+}
+
+.logo-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ഇമേജ് വലിഞ്ഞു പോകാതെ കറക്റ്റ് ആയി ഇരിക്കാൻ */
+}
+
+.logo h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+    </style>
+</head>
+<body>
+
+    <header>
+    <div class="top-bar">FREE SHIPPING ON ALL ORDERS · SINCE 1980</div>
+    <div class="nav-container">
+        <div class="logo" onclick="showPage('home')" style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+            <div class="logo-img-wrapper">
+                <img src="https://i.postimg.cc/LqzmVMQ7/Logo.png" alt="Tip Top Logo" style="height: 40px; width: auto; object-fit: contain;">
+            </div>
+            <div>
+                <h1 style="line-height: 1; margin: 0; font-size: 24px;">Tip Top</h1>
+                <p style="font-size: 8px; letter-spacing: 0.1em; color: #999; margin-top: 2px; text-transform: uppercase;">SINCE 1980</p>
+            </div>
+        </div>
+    </div>
+</header>
+               
+            </div>
+           
+            <div style="cursor:pointer" onclick="showPage('checkout')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+        </div>
+        <div class="tabs">
+            <div id="tab-home" class="page-tab active" onclick="showPage('home')">HOME</div>
+            <div id="tab-product" class="page-tab" onclick="showPage('product')">PRODUCT</div>
+            <div id="tab-checkout" class="page-tab" onclick="showPage('checkout')">CHECKOUT</div>
+        </div>
+    </header>
+
+    <div id="page-home" class="page active">
+        <section class="hero">
+            <div class="hero-text">
+                <h2>Stories worth <br><i>wearing.</i></h2>
+                <button class="btn-primary" style="width:fit-content" onclick="showPage('product')">Explore Collection</button>
+            </div>
+            <div class="hero-img"></div>
+        </section>
+
+        <section class="products-grid">
+            <h3 style="text-align:center; font-family:'Cormorant Garamond'; font-size:32px">Bestselling Timepieces</h3>
+            <div class="grid-container">
+                <div class="watch-card" onclick="showPage('product')">
+                    <div class="img-holder"><img src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?w=400"></div>
+                    <h4>Titan Svelte Luxe</h4>
+                    <p style="font-weight:600">₹5,020</p>
+                </div>
+                <div class="watch-card" onclick="showPage('product')">
+                    <div class="img-holder"><img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?w=400"></div>
+                    <h4>Rado Over-Pole</h4>
+                    <p style="font-weight:600">₹1,24,500</p>
+                </div>
+                <div class="watch-card" onclick="showPage('product')">
+                    <div class="img-holder"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400"></div>
+                    <h4>Casio Edifice</h4>
+                    <p style="font-weight:600">₹8,995</p>
+                </div>
+                <div class="watch-card" onclick="showPage('product')">
+                    <div class="img-holder"><img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=400"></div>
+                    <h4>Fossil Gen 6</h4>
+                    <p style="font-weight:600">₹22,995</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="page-product" class="page">
+        <div class="product-container">
+            <div class="product-img">
+                <img src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?w=600">
+            </div>
+            <div class="product-info">
+                <p class="badge">TITAN LUXE</p>
+                <h2>Svelte Women's Black Watch</h2>
+                <p class="price">₹5,020</p>
+                <p style="color:#666; margin-bottom:30px">Minimalist design meets premium craftsmanship. The Svelte series features an ultra-thin profile and a high-precision quartz movement.</p>
+                <div style="display:flex; gap:10px">
+                    <button class="btn-primary" style="flex:1" onclick="showPage('checkout')">Buy It Now</button>
+                    <button class="btn-outline" style="flex:1">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-checkout" class="page">
+        <div class="checkout-container">
+            <div>
+                <h2 style="font-family:'Cormorant Garamond'; font-size:28px; margin-bottom:30px">Delivery Information</h2>
+                <input type="text" class="checkout-input" placeholder="Email Address">
+                <div style="display:flex; gap:15px">
+                    <input type="text" class="checkout-input" placeholder="First Name">
+                    <input type="text" class="checkout-input" placeholder="Last Name">
+                </div>
+                <input type="text" class="checkout-input" placeholder="Address">
+                <button class="btn-primary" style="width:100%; padding:18px">Complete Order</button>
+            </div>
+            <div class="summary-box">
+                <h3 style="font-family:'Cormorant Garamond'; font-size:22px; margin-bottom:20px">Order Summary</h3>
+                <div style="display:flex; gap:15px; margin-bottom:20px">
+                    <img src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?w=100" style="width:60px; height:60px; object-fit:cover;">
+                    <div>
+                        <p style="font-size:12px; font-weight:600">Titan Svelte Luxe</p>
+                        <p style="font-size:11px; color:#888">Qty: 1</p>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px"><span>Subtotal</span><span>₹5,020.00</span></div>
+                <div style="display:flex; justify-content:space-between; color:#2d7a2d"><span>Shipping</span><span>FREE</span></div>
+                <div style="display:flex; justify-content:space-between; font-size:20px; font-weight:600; margin-top:20px"><span>Total</span><span>₹5,020.00</span></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h2>Tip Top Watch</h2>
+        <p style="font-size:10px; letter-spacing:0.2em">SINCE 1980</p>
+    </footer>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // Update tabs
+            const tabs = document.querySelectorAll('.page-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + pageId).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
